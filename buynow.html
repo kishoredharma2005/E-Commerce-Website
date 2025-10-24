@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buy Now - Crazy Thingz</title>
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: #779bd1;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #2874f0;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .product-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 20px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .product-section img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-right: 20px;
+    }
+
+    .product-details {
+      flex: 1;
+    }
+
+    .product-details h3 {
+      margin: 0 0 10px;
+      color: #333;
+    }
+
+    .product-details p {
+      margin: 4px 0;
+      color: #555;
+    }
+
+    .total {
+      font-weight: bold;
+      font-size: 18px;
+      margin-top: 8px;
+      color: #0078ff;
+    }
+
+    form {
+      padding: 20px;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-top: 10px;
+      color: #333;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      margin-top: 5px;
+      font-size: 15px;
+    }
+
+    .payment-details {
+      margin-top: 10px;
+      background: #f9f9f9;
+      padding: 15px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      background: #2874f0;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 17px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #0a58ca;
+    }
+
+    .back-btn {
+      display: block;
+      text-align: center;
+      margin: 15px auto 0;
+      width: 200px;
+      background: #ff6600;
+      color: white;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #e65c00;
+    }
+
+    footer {
+      text-align: center;
+      color: #555;
+      font-size: 14px;
+      padding: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .product-section {
+        flex-direction: column;
+        text-align: center;
+      }
+      .product-section img {
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>🛒 Checkout - spark & co</header>
+
+  <div class="container">
+    <!-- Product Display -->
+    <div id="productSection" class="product-section">
+      <p style="width:100%; text-align:center; color:#888;">Loading product...</p>
+    </div>
+
+    <!-- Checkout Form -->
+    <form id="checkoutForm">
+      <label>Full Name:</label>
+      <input type="text" id="name" placeholder="Enter your full name" required>
+
+      <label>Address:</label>
+      <input type="text" id="address" placeholder="Delivery address" required>
+
+      <label>Phone Number:</label>
+      <input type="tel" id="phone" pattern="[0-9]{10}" placeholder="10-digit number" required>
+
+      <label>Payment Method:</label>
+      <select id="payment" required>
+        <option value="">Select Payment Option</option>
+        <option value="COD">Cash on Delivery</option>
+        <option value="UPI">UPI</option>
+        <option value="Card">Debit/Credit Card</option>
+      </select>
+
+      <!-- Dynamic payment fields -->
+      <div id="paymentDetails" class="payment-details"></div>
+
+      <button type="submit">Place Order</button>
+    </form>
+  </div>
+
+  <a href="index.html" class="back-btn">← Back to Shop</a>
+
+  <footer>
+    &copy; 2025 spark & co | All Rights Reserved
+  </footer>
+
+  <script>
+    // Load Product from buyNow or cart
+    function loadProduct() {
+      const product = JSON.parse(localStorage.getItem("buyNow")) || JSON.parse(localStorage.getItem("cart"))?.[0];
+      const section = document.getElementById("productSection");
+
+      if (!product) {
+        section.innerHTML = "<p style='width:100%;text-align:center;'>No product selected.</p>";
+        return;
+      }
+
+      const qty = product.qty || 1;
+      const total = product.price * qty;
+
+      section.innerHTML = `
+        <img src="${product.img}" alt="${product.name}">
+        <div class="product-details">
+          <h3>${product.name}</h3>
+          <p>${product.desc || ''}</p>
+          <p>Price: ₹${product.price}</p>
+          <p>Quantity: ${qty}</p>
+          <p class="total">Total: ₹${total}</p>
+        </div>
+      `;
+    }
+
+    // Payment method logic
+    const paymentSelect = document.getElementById("payment");
+    const paymentDetails = document.getElementById("paymentDetails");
+
+    paymentSelect.addEventListener("change", () => {
+      const method = paymentSelect.value;
+      paymentDetails.style.display = "block";
+
+      if (method === "UPI") {
+        paymentDetails.innerHTML = `
+          <label>Enter UPI ID:</label>
+          <input type="text" id="upiId" placeholder="example@upi" required>
+        `;
+      } else if (method === "Card") {
+        paymentDetails.innerHTML = `
+          <label>Card Number:</label>
+          <input type="text" id="cardNumber" maxlength="16" placeholder="XXXX XXXX XXXX XXXX" required>
+          <label>Expiry Date:</label>
+          <input type="month" id="expiry" required>
+          <label>CVV:</label>
+          <input type="password" id="cvv" maxlength="3" placeholder="***" required>
+        `;
+      } else {
+        paymentDetails.style.display = "none";
+        paymentDetails.innerHTML = "";
+      }
+    });
+
+    // Form submit
+    document.getElementById("checkoutForm").addEventListener("submit", e => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const payment = document.getElementById("payment").value;
+
+      if (!name || !address || !phone || !payment) {
+        alert("Please fill all fields correctly.");
+        return;
+      }
+
+      // Optional payment validations
+      if (payment === "UPI") {
+        const upiId = document.getElementById("upiId").value.trim();
+        if (!upiId.includes("@")) return alert("Enter valid UPI ID!");
+      } else if (payment === "Card") {
+        const cardNumber = document.getElementById("cardNumber").value.trim();
+        if (cardNumber.length < 16) return alert("Enter valid card number!");
+      }
+
+      localStorage.removeItem("cart");
+      localStorage.removeItem("buyNow");
+
+      alert(`✅ Order Placed Successfully!\nThank you ${name}!\nPayment Method: ${payment}`);
+      window.location.href = "index.html";
+    });
+
+    loadProduct();
+  </script>
+
+</body>
+</html>

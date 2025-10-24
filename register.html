@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Registration</title>
+  <link rel="stylesheet" href="register.css" />
+</head>
+
+<body>
+  <div class="register-container">
+    <h2>Register</h2>
+
+    <form id="regForm">
+      <input type="text" id="fullname" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Email Address" required />
+      <input type="tel" id="phone" placeholder="Phone Number" required />
+      <textarea id="address" placeholder="Address" rows="3" required></textarea>
+      <input type="password" id="password" placeholder="Create Password" required />
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" required />
+      <button type="submit">Register</button><br><br>
+
+      <div class="login">
+        Already have an account? <a href="login.html">Login</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('regForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const fullname = document.getElementById('fullname').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const address = document.getElementById('address').value;
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+      // Save to localStorage
+      localStorage.setItem('registeredUser', email);
+      localStorage.setItem('userPassword', password);
+      localStorage.setItem('userName', fullname);
+      localStorage.setItem('userPhone', phone);
+      localStorage.setItem('userAddress', address);
+
+      alert("Registration successful!");
+      window.location.href = "login.html"; // Go to login after registration
+    });
+  </script>
+</body>
+
+</html>

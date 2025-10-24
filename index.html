@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyShop</title>
+  <link rel="stylesheet" href="index.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo">spark & co</div>
+    <div class="search-container">
+      <input type="text" placeholder="Search for Products, Brands and More" class="search" id="searchInput">
+      <div class="search-suggestions" id="searchSuggestions"></div>
+    </div>
+    <div class="menu">
+      <div class="dropdown">Orders & details ▼
+        <div class="dropdown-menu">
+          <a href="cart.html" onclick="showCart()">Cart</a>
+          <a href="#" onclick="showOrders()">Orders</a>
+        </div>
+      </div>
+
+      <div class="dropdown">Home ▼
+        <div class="dropdown-menu">
+          <a href="login.html" onclick="logout()">Logout</a>
+          <a href="profile.html" onclick="showProfile()">Profile</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Welcome to spark & Co</h1>
+    <p>Your one-stop shop for Electronics & Home Appliances</p>
+    <button class="shop-btn" onclick="scrollToProducts()">Shop Now</button>
+  </section>
+
+  <div class="search-results-header" id="searchResultsHeader"></div>
+
+  <section class="products" id="productsSection">
+    <div class="product-card" data-name="smartphone" data-category="mobile" data-brand="apple samsung oneplus">
+      <div class="product-img">📱 Smartphone</div>
+      <h3>Smartphone</h3>
+     <a href="mobile.html"><button>See more</button></a>
+
+    </div>
+
+    <div class="product-card" data-name="laptop" data-category="computer" data-brand="dell hp lenovo apple">
+      <div class="product-img">💻 Laptop</div>
+      <h3>Laptop</h3>
+      <a href="laptop.html"><button>See more</button></a>
+
+    </div>
+
+    <div class="product-card" data-name="refrigerator fridge" data-category="appliance" data-brand="lg samsung whirlpool">
+      <div class="product-img">❄️ Refrigerator</div>
+      <h3>Refrigerator</h3>
+      <a href="fridge.html"><button>See more</button></a>
+
+    </div>
+
+    <div class="product-card" data-name="washing machine" data-category="appliance" data-brand="lg samsung whirlpool bosch">
+      <div class="product-img">🧺 Washing Machine</div>
+      <h3>Washing Machine</h3>
+      <a href="washing.html"><button>See more</button></a>
+
+    </div>
+
+    <div class="product-card" data-name="television tv" data-category="electronics" data-brand="sony lg samsung mi">
+      <div class="product-img">📺 Smart TV</div>
+      <h3>Smart TV</h3>
+      <a href="laptop.html"><button>See more</button></a>
+    </div>
+
+    <div class="product-card" data-name="headphones earphones" data-category="audio" data-brand="sony bose jbl boat">
+      <div class="product-img">🎧 Headphones</div>
+      <h3>Wireless Headphones</h3>
+     <a href="laptop.html"><button>See more</button></a>
+    </div>
+
+    <div class="product-card" data-name="microwave oven" data-category="appliance" data-brand="lg samsung panasonic">
+      <div class="product-img">🔥 Microwave</div>
+      <h3>Microwave Oven</h3>
+      <a href="laptop.html"><button>See more</button></a>
+    </div>
+
+    <div class="product-card" data-name="air conditioner ac" data-category="appliance" data-brand="lg samsung daikin voltas">
+      <div class="product-img">❄️ Air Conditioner</div>
+      <h3>Split AC</h3>
+      <a href="laptop.html"><button>See more</button></a>
+    </div>
+  </section>
+
+  <div class="no-results" id="noResults">
+    <h3>No products found</h3>
+    <p>Try searching with different keywords</p>
+  </div>
+
+  <footer class="footer">
+    <p>© 2025 Spark & Co | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const searchSuggestions = document.getElementById('searchSuggestions');
+    const productsSection = document.getElementById('productsSection');
+    const noResults = document.getElementById('noResults');
+    const searchResultsHeader = document.getElementById('searchResultsHeader');
+    const productCards = document.querySelectorAll('.product-card');
+
+    // Sample search suggestions
+    const suggestions = [
+      'smartphone', 'laptop', 'refrigerator', 'washing machine', 
+      'tv', 'headphones', 'microwave', 'air conditioner',
+      'apple', 'samsung', 'lg', 'sony', 'dell', 'hp'
+    ];
+
+    let allProducts = Array.from(productCards);
+
+    // Search functionality
+    searchInput.addEventListener('input', function() {
+      const query = this.value.toLowerCase().trim();
+      
+      if (query.length > 0) {
+        showSuggestions(query);
+        performSearch(query);
+      } else {
+        hideSuggestions();
+        showAllProducts();
+      }
+    });
+
+    // Show search suggestions
+    function showSuggestions(query) {
+      const filteredSuggestions = suggestions.filter(suggestion => 
+        suggestion.toLowerCase().includes(query)
+      );
+
+      if (filteredSuggestions.length > 0) {
+        searchSuggestions.innerHTML = filteredSuggestions
+          .slice(0, 5)
+          .map(suggestion => 
+            `<div class="search-suggestion" onclick="selectSuggestion('${suggestion}')">${suggestion}</div>`
+          ).join('');
+        searchSuggestions.style.display = 'block';
+      } else {
+        hideSuggestions();
+      }
+    }
+
+    // Hide suggestions
+    function hideSuggestions() {
+      searchSuggestions.style.display = 'none';
+    }
+
+    // Select suggestion
+    function selectSuggestion(suggestion) {
+      searchInput.value = suggestion;
+      hideSuggestions();
+      performSearch(suggestion.toLowerCase());
+    }
+
+    // Perform search
+    function performSearch(query) {
+      let visibleCount = 0;
+      
+      allProducts.forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+        const category = card.dataset.category.toLowerCase();
+        const brand = card.dataset.brand.toLowerCase();
+        
+        const isMatch = name.includes(query) || 
+                       category.includes(query) || 
+                       brand.includes(query);
+        
+        if (isMatch) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      // Show/hide no results message
+      if (visibleCount === 0) {
+        noResults.style.display = 'block';
+        searchResultsHeader.style.display = 'none';
+      } else {
+        noResults.style.display = 'none';
+        searchResultsHeader.style.display = 'block';
+        searchResultsHeader.textContent = `Found ${visibleCount} product${visibleCount > 1 ? 's' : ''} for "${query}"`;
+      }
+    }
+
+ ['kishore','prawin','aravinth']
+    // Show all products
+    function showAllProducts() {
+      allProducts.forEach(card => {
+        card.classList.remove('hidden');
+      });
+      noResults.style.display = 'none';
+      searchResultsHeader.style.display = 'none';
+    }
+
+    // Hide suggestions when clicking outside
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.search-container')) {
+        hideSuggestions();
+      }
+    });
+
+    // Handle Enter key
+    searchInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        hideSuggestions();
+      }
+    });
+
+    // Scroll to products
+    function scrollToProducts() {
+      document.getElementById('productsSection').scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+
+    // Product actions
+    function viewProduct(productType) {
+      alert(`Viewing ${productType} details...`);
+    }
+
+    // Navigation actions
+    function showCart() {
+      alert('Opening cart...');
+    }
+
+    function showOrders() {
+      alert('Opening orders...');
+    }
+
+    function showProfile() {
+      alert('Opening profile...');
+    }
+
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        alert('Logged out successfully!');
+      }
+    }
+  </script>
+
+</body>
+</html>

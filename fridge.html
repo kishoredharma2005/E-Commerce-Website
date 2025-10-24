@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fridge Store</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #2874f0;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .product-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .product {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      width: 300px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+    }
+
+    .product img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      transition: transform 0.3s;
+    }
+
+    .product img:hover {
+      transform: scale(1.05);
+    }
+
+    .product h3 {
+      margin-top: 15px;
+      color: #333;
+    }
+
+    .product p {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      margin: 5px;
+      padding: 10px 20px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      color: white;
+    }
+
+    .buy-btn {
+      background-color: #ff5722;
+    }
+    .buy-btn:hover {
+      background-color: #e64a19;
+    }
+
+    .cart-btn {
+      background-color: #2874f0;
+    }
+    .cart-btn:hover {
+      background-color: #0b56c7;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .product {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Fridge Store</h1>
+    <p>Best Budget & Premium Refrigerators</p>
+  </header>
+
+  <section class="product-section">
+
+    <div class="product">
+      <img src="images/images/fridge1.jpg" alt="Fridge">
+      <h3>Ottawa Refrigerator</h3>
+      <p>₹56,790 Only</p>
+      <button class="btn buy-btn" onclick="buyNow('Ottawa Refrigerator', 56790, 'images/images/fridge1.jpg')">Buy Now</button>
+      <button class="btn cart-btn" onclick="addToCart('Ottawa Refrigerator', 56790, 'images/images/fridge1.jpg')">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="images/images/fridge2.avif" alt="Fridge">
+      <h3>LG GF-L613PL French Door</h3>
+      <p>₹79,999 Only</p>
+      <button class="btn buy-btn" onclick="buyNow('LG GF-L613PL French Door', 79999, 'images/images/fridge2.avif')">Buy Now</button>
+      <button class="btn cart-btn" onclick="addToCart('LG GF-L613PL French Door', 79999, 'images/images/fridge2.avif')">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="images/images/fridge3.jpg" alt="Fridge">
+      <h3>Lomabe Refrigerator</h3>
+      <p>₹29,999 Only</p>
+      <button class="btn buy-btn" onclick="buyNow('Lomabe Refrigerator', 29999, 'images/images/fridge3.jpg')">Buy Now</button>
+      <button class="btn cart-btn" onclick="addToCart('Lomabe Refrigerator', 29999, 'images/images/fridge3.jpg')">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="images/images/fridge4.jpg" alt="Fridge">
+      <h3>Lomabe ICO19JS</h3>
+      <p>₹34,999 Only</p>
+      <button class="btn buy-btn" onclick="buyNow('Lomabe ICO19JS', 34999, 'images/images/fridge4.jpg')">Buy Now</button>
+      <button class="btn cart-btn" onclick="addToCart('Lomabe ICO19JS', 34999, 'images/images/fridge4.jpg')">Add to Cart</button>
+    </div>
+
+  </section>
+
+  <script>
+    function addToCart(name, price, image) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.quantity++;
+      } else {
+        cart.push({ name, price, image, quantity: 1 });
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${name} added to cart successfully!`);
+    }
+
+    function buyNow(name, price, image) {
+      localStorage.setItem("buyNow", JSON.stringify({ name, price, image }));
+      window.location.href = "buynow.html";
+    }
+  </script>
+
+</body>
+</html>

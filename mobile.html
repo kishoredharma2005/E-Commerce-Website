@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Store</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      background: #0078ff;
+      color: white;
+      padding: 20px 0;
+    }
+
+    .product-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .product {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px #ccc;
+      text-align: center;
+    }
+
+    .product img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    /* 🔥 Buttons updated from Laptop page 🔥 */
+    .buttons {
+      margin-top: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: background 0.3s;
+      color: white;
+    }
+
+    .buy-btn {
+      background-color: #ff5722;
+    }
+
+    .buy-btn:hover {
+      background-color: #e64a19;
+    }
+
+    .cart-btn {
+      background-color: #4caf50;
+    }
+
+    .cart-btn:hover {
+      background-color: #388e3c;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Mobile Store</h1>
+    <p>Best Budget & Premium Mobiles</p>
+  </header>
+
+  <section class="product-section">
+
+    <div class="product">
+      <img src="images/images/phone1.jpg" alt="Mobile">
+      <h3>Poco X5 Pro 5G</h3>
+      <p>₹16,790</p>
+      <div class="buttons">
+        <button class="btn cart-btn" onclick="addToCart('Poco X5 Pro 5G', 16790, 'images/phone1.jpg')">Add to Cart</button>
+        <button class="btn buy-btn" onclick="buyNow('Poco X5 Pro 5G', 16790, 'images/phone1.jpg')">Buy Now</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="images/images/phone2.jpg" alt="Mobile">
+      <h3>OnePlus 11R</h3>
+      <p>₹19,999</p>
+      <div class="buttons">
+        <button class="btn cart-btn" onclick="addToCart('OnePlus 11R', 19999, 'images/phone2.jpg')">Add to Cart</button>
+        <button class="btn buy-btn" onclick="buyNow('OnePlus 11R', 19999, 'images/phone2.jpg')">Buy Now</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="images/images/phone3.jpg" alt="Mobile">
+      <h3>Nothing 2a 5G</h3>
+      <p>₹29,999</p>
+      <div class="buttons">
+        <button class="btn cart-btn" onclick="addToCart('Nothing 2a 5G', 29999, 'images/phone3.jpg')">Add to Cart</button>
+        <button class="btn buy-btn" onclick="buyNow('Nothing 2a 5G', 29999, 'images/phone3.jpg')">Buy Now</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="images/images/phone4.jpg" alt="Mobile">
+      <h3>iPhone 15 Pro Max</h3>
+      <p>₹1,59,999</p>
+      <div class="buttons">
+        <button class="btn cart-btn" onclick="addToCart('iPhone 15 Pro Max', 159999, 'images/phone4.jpg')">Add to Cart</button>
+        <button class="btn buy-btn" onclick="buyNow('iPhone 15 Pro Max', 159999, 'images/phone4.jpg')">Buy Now</button>
+      </div>
+    </div>
+
+  </section>
+
+  <script>
+    function addToCart(name, price, image) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.quantity++;
+      } else {
+        cart.push({ name, price, image, quantity: 1 });
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${name} added to cart successfully!`);
+    }
+
+    function buyNow(name, price, image) {
+      localStorage.setItem("buyNow", JSON.stringify({ name, price, image }));
+      window.location.href = "buynow.html";
+    }
+  </script>
+
+</body>
+</html>
